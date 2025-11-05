@@ -5,13 +5,13 @@
   "main": "index.js",
   "scripts": {
     "// 1. Python 환경 설정": "---",
-    "setup:py": "uv pip install -r requirements.txt",
+    "setup:py": "uv venv --python 3.12 && uv pip install torch==2.3.0+cu121 torchaudio==2.3.0+cu121 --index-url https://download.pytorch.org/whl/cu121 && uv pip install typer[all]==0.12.3 google-generativeai==0.7.1 python-dotenv==1.0.1",
     "activate": "source .venv/bin/activate",
     "test": "echo \"Error: no test specified\" && exit 1",
     "// 2. 데이터 생성 스크립트": "---",
-    "create:sample": "source .venv/bin/activate && python scripts/create_sample.py",
+    "create:sample": "uv run python scripts/create_sample.py",
     "// 3. 메인 CLI 애플리케이션": "---",
-    "cli": "source .venv/bin/activate && python src/main.py",
+    "cli": "uv run python src/main.py",
     "// 4. CLI Helper (예시)": "---",
     "damage": "pnpm cli damage --input-path data/raw/sample_hq.wav --output-path data/damaged/sample_low.wav",
     "restore": "pnpm cli restore --input-path data/damaged/sample_low.wav --output-path data/restored/sample_restored.wav --model-path models/best_model.pth"
